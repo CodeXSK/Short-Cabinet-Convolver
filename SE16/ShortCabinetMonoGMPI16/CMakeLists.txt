@@ -1,0 +1,1 @@
+gmpi_plugin(PROJECT_NAME ShortCabinetMonoGMPI16 HAS_DSP FORMATS_LIST GMPI SOURCE_FILES ShortCabinetMonoGMPI16.cpp)

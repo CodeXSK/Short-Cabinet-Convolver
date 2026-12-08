@@ -1,0 +1,17 @@
+Short Cabinet Convolver v1.0 - Windows and macOS
+
+SynthEdit 1.5 (SDK3 SEM):
+- Copy the two files from SE15/Windows into YOUR active Windows modules directory.
+- Copy the two complete .sem bundles from SE15/macOS into YOUR macOS-module directory
+  (the modules_mac path used by your existing working SEM workflow).
+- Do not flatten the macOS bundles. Do not mix the legacy and native module versions.
+
+SynthEdit 1.6 (native GMPI, B248 or newer recommended):
+- Copy the two complete directories ending in .gmpi from SE16/Universal into YOUR
+  active module directory. Do not copy just the files inside Contents/x86_64-win.
+- Close SynthEdit before replacing an older version. Rescan modules after reopening.
+- Universal directories include Windows x64, macOS Intel and macOS Apple Silicon.
+- Check the Mac export log and test the resulting plugin on a real Mac.
+
+No installer and no fixed installation location. No WAV needs to be copied to the modules folder.
+All variants are 100% wet and retain the original impulse response timing and level.

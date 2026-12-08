@@ -1,0 +1,2 @@
+add_subdirectory(ShortCabinetMonoGMPI16)
+add_subdirectory(ShortCabinetStereoGMPI16)

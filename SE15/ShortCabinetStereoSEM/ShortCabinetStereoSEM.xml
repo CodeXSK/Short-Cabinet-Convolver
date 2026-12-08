@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PluginList>
+<Plugin id="Pandocrator ShortCabinetStereoSEM" name="Short Cabinet Convolver Stereo" category="Pandocrator DSP"><Audio>
+<Pin id="0" name="Audio In L" direction="in" datatype="float" rate="audio" />
+<Pin id="1" name="Audio Out L" direction="out" datatype="float" rate="audio" />
+<Pin id="2" name="Audio In R" direction="in" datatype="float" rate="audio" />
+<Pin id="3" name="Audio Out R" direction="out" datatype="float" rate="audio" />
+</Audio></Plugin>
+</PluginList>

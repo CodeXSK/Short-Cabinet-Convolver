@@ -1,0 +1,93 @@
+name: Build Short Cabinet Convolver
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      gmpi_ref: ${{ steps.sdk.outputs.ref }}
+    steps:
+      - name: Pin the same official GMPI commit for both platforms
+        id: sdk
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=$(git ls-remote https://github.com/JeffMcClintock/GMPI.git refs/heads/main | cut -f1)
+          [[ "$ref" =~ ^[0-9a-f]{40}$ ]]
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "GMPI SDK: $ref"
+  build:
+    needs: resolve
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configure DSP tests
+        run: cmake -S tests -B build-tests -DCMAKE_BUILD_TYPE=Release
+      - name: Build DSP tests
+        run: cmake --build build-tests --config Release
+      - name: Test embedded IR and convolution
+        run: ctest --test-dir build-tests --output-on-failure -C Release
+      - name: Configure SDK3 Windows
+        if: runner.os == 'Windows'
+        run: cmake -S SE15 -B build15 -A x64 -DCMAKE_BUILD_TYPE=Release
+      - name: Configure SDK3 Mac
+        if: runner.os == 'macOS'
+        run: cmake -S SE15 -B build15 -DCMAKE_BUILD_TYPE=Release
+      - name: Build SDK3
+        run: cmake --build build15 --config Release --parallel 2
+      - name: Configure GMPI Windows
+        if: runner.os == 'Windows'
+        run: cmake -S SE16 -B build16 -A x64 -DCMAKE_BUILD_TYPE=Release -DGMPI_SDK_REF=${{ needs.resolve.outputs.gmpi_ref }}
+      - name: Configure GMPI Mac
+        if: runner.os == 'macOS'
+        run: cmake -S SE16 -B build16 -DCMAKE_BUILD_TYPE=Release -DGMPI_SDK_REF=${{ needs.resolve.outputs.gmpi_ref }}
+      - name: Build native GMPI
+        run: cmake --build build16 --config Release --parallel 2
+      - name: Stage and validate all four binaries
+        run: python stage.py
+      - name: Archive modules (preserve Mac bundle layout)
+        run: tar -czf modules.tar.gz -C stage .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: modules-${{ runner.os }}
+          path: modules.tar.gz
+          if-no-files-found: error
+  merge:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with:
+          name: modules-Windows
+          path: raw-win
+      - uses: actions/download-artifact@v8
+        with:
+          name: modules-macOS
+          path: raw-mac
+      - name: Create official universal GMPI bundles and separate SDK3 folders
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p win mac dist/SE15/Windows dist/SE15/macOS dist/SE16/Universal
+          tar -xzf raw-win/modules.tar.gz -C win
+          tar -xzf raw-mac/modules.tar.gz -C mac
+          cp -a win/SE15/. dist/SE15/Windows/
+          cp -a mac/SE15/. dist/SE15/macOS/
+          python3 merge_bundles.py mac/SE16 win/SE16 dist/SE16/Universal
+          for n in ShortCabinetMonoGMPI16 ShortCabinetStereoGMPI16; do
+            cmp "win/SE16/$n.gmpi" "dist/SE16/Universal/$n.gmpi/Contents/x86_64-win/$n.gmpi"
+          done
+          cp INSTALL.txt dist/
+          tar -czf ShortCabinetConvolver-WinMac.tar.gz -C dist .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ShortCabinetConvolver-WinMac
+          path: ShortCabinetConvolver-WinMac.tar.gz
+          if-no-files-found: error

@@ -1,0 +1,11 @@
+16 boundary-length cases passed
+8000 Hz, 755 taps; impulse max error (L/R/M) 2.3283064e-09; random max error 7.6228656e-07; selected passband magnitude max difference 0.30746729 dB
+32000 Hz, 3018 taps; impulse max error (L/R/M) 2.0954758e-09; random max error 5.4573717e-07; selected passband magnitude max difference 0.019275254 dB
+44100 Hz, 4159 taps; impulse max error (L/R/M) 1.8626451e-09; random max error 3.8153148e-07; selected passband magnitude max difference 0 dB
+48000 Hz, 4527 taps; impulse max error (L/R/M) 1.8626451e-09; random max error 3.6597407e-07; selected passband magnitude max difference 0.0012469601 dB
+88200 Hz, 8318 taps; impulse max error (L/R/M) 1.3969839e-09; random max error 2.9218037e-07; selected passband magnitude max difference 0.0043189241 dB
+96000 Hz, 9054 taps; impulse max error (L/R/M) 1.3969839e-09; random max error 2.3645258e-07; selected passband magnitude max difference 0.0044700948 dB
+176400 Hz, 16636 taps; impulse max error (L/R/M) 6.9849193e-10; random max error 3.4666341e-07; selected passband magnitude max difference 0.0050111295 dB
+192000 Hz, 18108 taps; impulse max error (L/R/M) 6.9849193e-10; random max error 2.5454966e-07; selected passband magnitude max difference 0.0050449729 dB
+384000 Hz, 36215 taps; impulse max error (L/R/M) 4.4383341e-10; random max error 1.5608761e-07; selected passband magnitude max difference 0.0051805821 dB
+768000 Hz, 72429 taps; impulse max error (L/R/M) 2.3283064e-10; random max error 1.3221788e-07; selected passband magnitude max difference 0.0052140078 dB
